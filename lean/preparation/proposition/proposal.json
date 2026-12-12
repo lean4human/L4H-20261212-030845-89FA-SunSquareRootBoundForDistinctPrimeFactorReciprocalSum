@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The sum ranges over the positive integers $n\\le x$.",
+      "id": "positive-integer-cutoff",
+      "lean_fragment": "Finset.Icc (1 : ℕ) ⌊x⌋₊",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The function $\\omega(n)$ counts distinct prime divisors, with $\\omega(1)=0$.",
+      "id": "prime-divisor-parity",
+      "lean_fragment": "(-1 : ℝ) ^ n.primeFactors.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nV_1(x)=\\sum_{1\\le n\\le x}\\frac{(-1)^{\\omega(n)}}{n}.\n$$",
+      "id": "signed-reciprocal-sum",
+      "lean_fragment": "Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊)\n        (fun n => (-1 : ℝ) ^ n.primeFactors.card / (n : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In explicit terms, do there exist real constants $C>0$ and $X\\ge 2$ such that every real $x\\ge X$ satisfies",
+      "id": "eventual-real-quantifiers",
+      "lean_fragment": "∃ C X : ℝ, 0 < C ∧ 2 ≤ X ∧\n    ∀ x : ℝ, X ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the bound\n$$\nV_1(x)=O\\!\\left(\\sqrt{\\frac{\\log x}{x}}\\right)\\qquad (x\\to+\\infty)\n$$\nhold? In explicit terms, do there exist real constants $C>0$ and $X\\ge 2$ such that every real $x\\ge X$ satisfies $|V_1(x)|\\le C\\sqrt{\\frac{\\log x}{x}}$?",
+      "id": "first-suggested-bound",
+      "lean_fragment": "|Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊)\n        (fun n => (-1 : ℝ) ^ n.primeFactors.card / (n : ℝ))| ≤\n        C * Real.sqrt (Real.log x / x)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-623342cc4e412b8811e6afbf77ad9f182f82f2db",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition gives an explicit eventual inequality for the first estimate in the remark. A single positive real multiplier and a single real threshold apply to every real cutoff at or above that threshold.",
+      "credit": "Zhi-Wei Sun proposed the estimate in Remark One dot Four of the thirteenth preprint version. Sun credits J. van de Lune and R. E. Dressler with showing that the infinite signed reciprocal series sums to zero. He cites Emil Grosswald for an estimate about a different summatory function.",
+      "motivation": "Theorem One dot Four gives decay for the signed reciprocal partial sums on a logarithmic scale. Sun asks whether they decay as fast as the square root of the quotient of the natural logarithm by the cutoff.",
+      "statement": "For real $x\\ge 2$, define\n$$\nV_1(x)=\\sum_{1\\le n\\le x}\\frac{(-1)^{\\omega(n)}}{n}.\n$$\nDoes the bound\n$$\nV_1(x)=O\\!\\left(\\sqrt{\\frac{\\log x}{x}}\\right)\\qquad (x\\to+\\infty)\n$$\nhold? In explicit terms, do there exist real constants $C>0$ and $X\\ge 2$ such that every real $x\\ge X$ satisfies $|V_1(x)|\\le C\\sqrt{\\frac{\\log x}{x}}$?",
+      "title": "Sun’s square root bound for the reciprocal sum signed by distinct prime factor parity"
+    },
+    "zh": {
+      "contribution": "冻结命题将备注中的第一种估计写成显式的最终不等式。一组正的实乘数和实阈值适用于所有不小于该阈值的实数截点。",
+      "credit": "孙智伟在预印本第十三版的备注一点四提出这项估计。他将无限带符号倒数级数和为零的结论归功于范德卢讷和德雷斯勒，并引用格罗斯瓦尔德对另一求和函数的研究。",
+      "motivation": "定理一点四给出了带符号倒数部分和的对数型衰减界。孙智伟进一步询问，该部分和能否以截点的自然对数与截点之商的平方根所给出的速率衰减。",
+      "statement": "对实数 $x\\ge 2$，定义\n$$\nV_1(x)=\\sum_{1\\le n\\le x}\\frac{(-1)^{\\omega(n)}}{n}.\n$$\n当 $x\\to+\\infty$ 时，是否有\n$$\nV_1(x)=O\\!\\left(\\sqrt{\\frac{\\log x}{x}}\\right)?\n$$\n也就是说，是否存在实常数 $C>0$ 和 $X\\ge 2$，使每个实数 $x\\ge X$ 都满足 $|V_1(x)|\\le C\\sqrt{\\frac{\\log x}{x}}$？",
+      "title": "孙智伟按不同素因子个数取号的倒数和平方根界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-030845-89FA-SunSquareRootBoundForDistinctPrimeFactorReciprocalSum",
+  "review_scope": {
+    "boundary_cases": "The sum includes one with contribution one. Integer cutoffs include their endpoint, and noninteger cutoffs include all positive integers up to the natural floor. The tail includes its starting point.",
+    "correspondence": {
+      "conclusion": "Every real cutoff at or above the threshold satisfies the absolute-value inequality with the multiplier times the square root of the whole quotient.",
+      "correspondence": "The natural floor and inclusive finite interval reproduce the source indices. Prime-factor set cardinality gives the exponent, and the real reciprocal gives each weight. The existential witnesses and universal real tail express the Big O bound.",
+      "definitions": "The unstarred sum at parameter one weights each positive integer by its reciprocal and gives it the sign determined by the parity of its number of distinct prime divisors.",
+      "hypotheses": "The cutoff is real and at least two in the definition. The eventual estimate chooses a positive multiplier and a real threshold at least two.",
+      "reviewer": "site-review-eidivkNxToWhoWtvu-RgKDudgbVmElf35axecEPky18",
+      "scope": "This target follows the first estimate in Sun’s remark. The stronger rate in its second phrase and the separate power-rate conjecture each have their own source coordinate.",
+      "source_statement": "Page six of the thirteenth preprint version proposes the first decay rate in Remark One dot Four. The square-root bar in the printed formula covers the quotient of the natural logarithm by the cutoff."
+    },
+    "dependencies": "The frozen target imports Mathlib. Its mathematical definitions are anchored in Sun’s definition, theorem and remark. The literature on the limit and the neighboring summatory function supplies background.",
+    "domains": "The indices and prime-factor counts are natural numbers. The partial sum, cutoff, comparison function and eventual witnesses are real.",
+    "nonvacuity": "The real tail above any finite threshold is nonempty and unbounded, and both the natural logarithm and cutoff are positive on this tail.",
+    "preparer": "site-publication-623342cc4e412b8811e6afbf77ad9f182f82f2db",
+    "reviewer": "site-review-eidivkNxToWhoWtvu-RgKDudgbVmElf35axecEPky18",
+    "source_sha256": "4b02f3b72615a151fbf6528c3bc509f6c57dfce532e8672e108afcda95ea147d",
+    "target_digest": "1de5ca16db25d373a0435b2b1bc1b6a57fe7bfb1412cae5b520124d012ad3f42"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page six, Remark One dot Four, first suggested estimate. 第六页，备注一点四提出的第一种估计。",
+    "path": "README.md",
+    "prior_credit": "Sun suggested the estimate in the cited remark. He credits J. van de Lune and R. E. Dressler with the vanishing of the infinite reciprocal sum. 孙智伟在所引备注中试探性提出该估计，并将无限倒数和为零的结论归功于 J. van de Lune 和 R. E. Dressler。",
+    "revision": "623342cc4e412b8811e6afbf77ad9f182f82f2db",
+    "sha256": "4b02f3b72615a151fbf6528c3bc509f6c57dfce532e8672e108afcda95ea147d"
+  },
+  "source_digest": "4b02f3b72615a151fbf6528c3bc509f6c57dfce532e8672e108afcda95ea147d",
+  "sources": {
+    "README.md": {
+      "sha256": "4b02f3b72615a151fbf6528c3bc509f6c57dfce532e8672e108afcda95ea147d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ C X : ℝ, 0 < C ∧ 2 ≤ X ∧\n    ∀ x : ℝ, X ≤ x →\n      |Finset.sum (Finset.Icc (1 : ℕ) ⌊x⌋₊)\n        (fun n => (-1 : ℝ) ^ n.primeFactors.card / (n : ℝ))| ≤\n        C * Real.sqrt (Real.log x / x)\n",
+    "state": "preparing",
+    "target_digest": "1de5ca16db25d373a0435b2b1bc1b6a57fe7bfb1412cae5b520124d012ad3f42"
+  },
+  "target_id": "proposition"
+}

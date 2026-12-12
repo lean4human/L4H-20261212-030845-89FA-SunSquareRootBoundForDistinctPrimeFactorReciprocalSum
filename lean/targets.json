@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-030845-89FA-SunSquareRootBoundForDistinctPrimeFactorReciprocalSum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For real $x\\ge 2$, define\n$$\nV_1(x)=\\sum_{1\\le n\\le x}\\frac{(-1)^{\\omega(n)}}{n}.\n$$\nDoes the bound\n$$\nV_1(x)=O\\!\\left(\\sqrt{\\frac{\\log x}{x}}\\right)\\qquad (x\\to+\\infty)\n$$\nhold? In explicit terms, do there exist real constants $C>0$ and $X\\ge 2$ such that every real $x\\ge X$ satisfies $|V_1(x)|\\le C\\sqrt{\\frac{\\log x}{x}}$?",
+          "title": "Sun’s square root bound for the reciprocal sum signed by distinct prime factor parity",
+          "value": "This question asks for a quantitative decay rate for the reciprocal sum whose sign is set by the parity of the distinct prime factor count. The proposed rate refines the bound in Sun’s preceding theorem."
+        },
+        "zh": {
+          "statement": "对实数 $x\\ge 2$，定义\n$$\nV_1(x)=\\sum_{1\\le n\\le x}\\frac{(-1)^{\\omega(n)}}{n}.\n$$\n当 $x\\to+\\infty$ 时，是否有\n$$\nV_1(x)=O\\!\\left(\\sqrt{\\frac{\\log x}{x}}\\right)?\n$$\n也就是说，是否存在实常数 $C>0$ 和 $X\\ge 2$，使每个实数 $x\\ge X$ 都满足 $|V_1(x)|\\le C\\sqrt{\\frac{\\log x}{x}}$？",
+          "title": "孙智伟按不同素因子个数取号的倒数和平方根界",
+          "value": "该题询问按不同素因子个数的奇偶性取号的倒数和能以多快的速度趋于零。所问估计加强了孙智伟在前一定理中给出的界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Page six, Remark One dot Four, first suggested estimate. 第六页，备注一点四提出的第一种估计。",
+        "path": "README.md",
+        "prior_credit": "Sun suggested the estimate in the cited remark. He credits J. van de Lune and R. E. Dressler with the vanishing of the infinite reciprocal sum. 孙智伟在所引备注中试探性提出该估计，并将无限倒数和为零的结论归功于 J. van de Lune 和 R. E. Dressler。",
+        "revision": "623342cc4e412b8811e6afbf77ad9f182f82f2db",
+        "sha256": "4b02f3b72615a151fbf6528c3bc509f6c57dfce532e8672e108afcda95ea147d"
+      },
+      "state": "preparing",
+      "target_digest": "1de5ca16db25d373a0435b2b1bc1b6a57fe7bfb1412cae5b520124d012ad3f42"
+    }
+  }
 }

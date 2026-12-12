@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The interval includes one and includes the upper endpoint when the cutoff is an integer. At a noninteger cutoff the last included integer is its floor.",
+      "clause": "positive-integer-cutoff",
+      "conclusion": "The interval supplies exactly the indices of the reciprocal sum defined in Sun’s Theorem One dot Four.",
+      "definitions": "The natural-number interval from one to the natural floor selects exactly the positive integers below or equal to the real cutoff.",
+      "dependencies": "The interval and natural floor have their ordinary Mathlib meanings. The equivalence of the two cutoffs uses the lower bound on the real cutoff.",
+      "hypotheses": "The eventual estimate takes the cutoff at least two, so the natural floor agrees with the greatest integer at most the cutoff.",
+      "nonvacuity": "Every real cutoff in the quantified tail includes at least the first two positive integers.",
+      "quantifiers": "The upper cutoff is a real variable and the finite sum uses every positive integer at most that cutoff.",
+      "scope_and_credit": "Sun defines the sum over positive integers with a real cutoff in Theorem One dot Four on page five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prime-factor set of one is empty and gives sign positive one. A positive power of a prime has one distinct prime divisor.",
+      "clause": "prime-divisor-parity",
+      "conclusion": "The term has positive sign for an even number of distinct prime divisors and negative sign for an odd number.",
+      "definitions": "The cardinality of the finite set of prime factors is the number of distinct prime divisors. The sign is a real power with natural exponent.",
+      "dependencies": "Mathlib supplies the finite set of prime divisors, its cardinality and real powers with natural exponents.",
+      "hypotheses": "Each index is a positive integer by the interval starting at one. Prime factors can repeat in the factorization.",
+      "nonvacuity": "The first two indices have different signs, and both enter the sum even at the smallest permitted cutoff.",
+      "quantifiers": "The exponent is computed separately for every positive integer in the finite sum.",
+      "scope_and_credit": "Sun defines the count of distinct prime factors on page two and uses it in the unstarred arithmetic function in equation One dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The term at one is positive one, and the inclusive floor endpoint contributes its signed reciprocal when it is reached.",
+      "clause": "signed-reciprocal-sum",
+      "conclusion": "The Lean expression gives the same unstarred weighted partial sum with index parameter one as Sun’s definition.",
+      "definitions": "The sign from the distinct prime divisor count is divided by the index cast to a real, then the terms are added over the inclusive interval.",
+      "dependencies": "Equation One dot Two specializes at parameter one to the sign used in the sum. Theorem One dot Four defines the reciprocal weighting.",
+      "hypotheses": "The summation index is positive, making every denominator in the reciprocal sum positive.",
+      "nonvacuity": "The sum is a finite real expression at every cutoff in the eventual tail and includes the nonzero first term.",
+      "quantifiers": "For each real cutoff the formula sums one signed reciprocal for every positive integer up through that cutoff.",
+      "scope_and_credit": "Sun gives the general sum on page five and writes out the parameter-one unstarred sum in Conjecture One dot One on page six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequalities allow threshold two and include the cutoff equal to the threshold. Both integer and noninteger cutoffs are covered.",
+      "clause": "eventual-real-quantifiers",
+      "conclusion": "The Lean proposition asserts the existence of the two constants and the bound for every real cutoff at or above the threshold.",
+      "definitions": "Big O at positive infinity means a bound in absolute value by a positive constant multiple of the proposed comparison function on a real tail.",
+      "dependencies": "The conversion uses the ordinary definition of Big O as the cutoff tends to positive infinity and the positivity of the comparison function for cutoffs at least two.",
+      "hypotheses": "The multiplier is strictly positive and the threshold is at least two. Increasing a valid threshold to at least two preserves the eventual condition.",
+      "nonvacuity": "For any real threshold the point equal to that threshold belongs to its tail, and greater real points also belong.",
+      "quantifiers": "A single pair of real constants is chosen before the universally quantified real cutoff. The same pair applies throughout the tail.",
+      "scope_and_credit": "Sun asks for an asymptotic estimate on page six. The real witnesses and tail quantifier spell out that estimate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quotient is positive at cutoff two and at every larger cutoff. Equality in the bound is allowed by the Big O formulation.",
+      "clause": "first-suggested-bound",
+      "conclusion": "The absolute sum is bounded above by the positive multiplier times the square root of the quotient of the natural logarithm by the cutoff.",
+      "definitions": "The left side is the absolute value of the signed reciprocal partial sum. The natural logarithm divided by the cutoff is the entire radicand.",
+      "dependencies": "Mathlib supplies real absolute value, natural logarithm and square root. The target states the estimate independently of the background convergence result.",
+      "hypotheses": "The cutoff is at least two throughout the tail. The natural logarithm and the cutoff are then both positive.",
+      "nonvacuity": "The comparison function is positive at each finite cutoff in the real tail, and the bound is required at arbitrarily large cutoffs.",
+      "quantifiers": "After the two constants have been fixed, this estimate must hold for every real cutoff at or above the threshold.",
+      "scope_and_credit": "Sun proposes this first estimate on page six in Remark One dot Four. The same sentence separately raises the reciprocal square-root rate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "38413807669ff3f9a84f2ef1b983099f51164a172263fcfc9f8c1d0c53424ca4",
+  "repository": "lean4human/L4H-20261212-030845-89FA-SunSquareRootBoundForDistinctPrimeFactorReciprocalSum",
+  "reviewer_operation": "site-review-eidivkNxToWhoWtvu-RgKDudgbVmElf35axecEPky18",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entire first estimate of Remark One dot Four is captured. Sun defines the unstarred reciprocal sum in Theorem One dot Four on page five, with its arithmetic function from Definition One dot One and equation One dot Two. Conjecture One dot One on page six displays that sum at parameter one. The page six image confirms that the first radicand is the quotient of the natural logarithm by the cutoff. The frozen manuscript makes the eventual quantifiers explicit and the Lean definition implements their real tail and the absolute-value bound. The phrase beginning with or even explicitly introduces the stronger second estimate at a separate source coordinate.",
+  "source_digest": "4b02f3b72615a151fbf6528c3bc509f6c57dfce532e8672e108afcda95ea147d",
+  "target_id": "proposition"
+}

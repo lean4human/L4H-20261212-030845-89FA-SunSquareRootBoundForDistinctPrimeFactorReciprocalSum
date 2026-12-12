@@ -24,6 +24,30 @@
           "value": "该题询问按不同素因子个数的奇偶性取号的倒数和能以多快的速度趋于零。所问估计加强了孙智伟在前一定理中给出的界。"
         }
       },
+      "review": {
+        "boundary_cases": "The sum includes one with contribution one. Integer cutoffs include their endpoint, and noninteger cutoffs include all positive integers up to the natural floor. The tail includes its starting point.",
+        "correspondence": {
+          "conclusion": "Every real cutoff at or above the threshold satisfies the absolute-value inequality with the multiplier times the square root of the whole quotient.",
+          "correspondence": "The natural floor and inclusive finite interval reproduce the source indices. Prime-factor set cardinality gives the exponent, and the real reciprocal gives each weight. The existential witnesses and universal real tail express the Big O bound.",
+          "definitions": "The unstarred sum at parameter one weights each positive integer by its reciprocal and gives it the sign determined by the parity of its number of distinct prime divisors.",
+          "hypotheses": "The cutoff is real and at least two in the definition. The eventual estimate chooses a positive multiplier and a real threshold at least two.",
+          "reviewer": "site-review-eidivkNxToWhoWtvu-RgKDudgbVmElf35axecEPky18",
+          "scope": "This target follows the first estimate in Sun’s remark. The stronger rate in its second phrase and the separate power-rate conjecture each have their own source coordinate.",
+          "source_statement": "Page six of the thirteenth preprint version proposes the first decay rate in Remark One dot Four. The square-root bar in the printed formula covers the quotient of the natural logarithm by the cutoff."
+        },
+        "dependencies": "The frozen target imports Mathlib. Its mathematical definitions are anchored in Sun’s definition, theorem and remark. The literature on the limit and the neighboring summatory function supplies background.",
+        "domains": "The indices and prime-factor counts are natural numbers. The partial sum, cutoff, comparison function and eventual witnesses are real.",
+        "evidence": {
+          "audit_sha256": "f375265c88049b3045bddf7a3de391bc610bfa49bba13f38bff53382df653ac7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "38413807669ff3f9a84f2ef1b983099f51164a172263fcfc9f8c1d0c53424ca4"
+        },
+        "nonvacuity": "The real tail above any finite threshold is nonempty and unbounded, and both the natural logarithm and cutoff are positive on this tail.",
+        "preparer": "site-publication-623342cc4e412b8811e6afbf77ad9f182f82f2db",
+        "reviewer": "site-review-eidivkNxToWhoWtvu-RgKDudgbVmElf35axecEPky18",
+        "source_sha256": "4b02f3b72615a151fbf6528c3bc509f6c57dfce532e8672e108afcda95ea147d",
+        "target_digest": "1de5ca16db25d373a0435b2b1bc1b6a57fe7bfb1412cae5b520124d012ad3f42"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "623342cc4e412b8811e6afbf77ad9f182f82f2db",
         "sha256": "4b02f3b72615a151fbf6528c3bc509f6c57dfce532e8672e108afcda95ea147d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1de5ca16db25d373a0435b2b1bc1b6a57fe7bfb1412cae5b520124d012ad3f42"
     }
   }
